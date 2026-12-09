@@ -9,7 +9,8 @@
   --bg:#f4f6fb; --surface:#ffffff; --text:#1b2333; --muted:#6b7588; --line:#e4e8f0;
   --brand:#4f6df5; --brand-soft:#e9edff; --brand-ink:#ffffff; --danger:#e5484d; --ok:#2fa56b;
   --shadow:0 1px 2px rgba(20,30,60,.05),0 6px 20px rgba(20,30,60,.06);
-  --r:16px;
+  --r:18px;
+  --accent:#f4b860; --leaf:#43ad78;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#10131b; --surface:#181c27; --text:#eef1f8; --muted:#8e98ad; --line:#272d3b;
@@ -18,8 +19,8 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
-  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-.app{max-width:640px;margin:0 auto;min-height:100%;padding:28px 20px 110px}
+  background:radial-gradient(900px 440px at 5% -10%,rgba(105,190,145,.15),transparent 65%),radial-gradient(700px 420px at 100% 0%,rgba(138,108,240,.10),transparent 60%),var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.app{max-width:900px;margin:0 auto;min-height:100%;padding:30px 22px 118px}
 h1{font-size:28px;letter-spacing:-.02em;font-weight:800}
 h2{font-size:17px;font-weight:700;margin:28px 0 12px;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:14px;margin-top:6px}
@@ -27,10 +28,10 @@ h2{font-size:17px;font-weight:700;margin:28px 0 12px;letter-spacing:-.01em}
 .view.active{display:block}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
-.hero{background:linear-gradient(135deg,var(--brand),#8a6cf0);color:#fff;border-radius:22px;padding:22px;margin-top:18px;
+.card{background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--r);box-shadow:var(--shadow);padding:19px}
+.hero{background:linear-gradient(125deg,#315f4a 0%,#4f9c76 48%,#7d78c9 100%);color:#fff;border-radius:26px;padding:26px;margin-top:18px;position:relative;overflow:hidden;
   box-shadow:0 10px 30px rgba(79,109,245,.3)}
-.hero small{opacity:.85;font-size:13px}
+.hero:after{content:"🌱";position:absolute;right:20px;bottom:-12px;font-size:112px;opacity:.20;transform:rotate(-12deg);pointer-events:none}.hero small{opacity:.9;font-size:13px}
 .hero .big{font-size:38px;font-weight:800;margin:4px 0 14px;letter-spacing:-.03em}
 .bar{height:8px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
@@ -92,9 +93,28 @@ nav button.active{color:var(--brand);background:var(--brand-soft)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);
   padding:11px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%)}
+
+/* Feedback features */
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);min-width:0}
+.stat-card .stat-icon{font-size:22px}.stat-card b{display:block;font-size:24px;letter-spacing:-.04em;margin:5px 0 1px}.stat-card small{color:var(--muted);font-size:12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dday-form{display:grid;grid-template-columns:minmax(0,1fr) 145px auto;gap:8px;align-items:end}
+.dday-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.dday-item:last-child{border:0}.dday-count{font-size:21px;font-weight:850;color:var(--brand);min-width:68px;text-align:center}.dday-item .t{flex:1;min-width:0}.dday-item .t b{display:block}.dday-item .t small{color:var(--muted)}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.calendar-toolbar strong{font-size:18px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-weekday{text-align:center;color:var(--muted);font-size:12px;padding:7px 0}.calendar-day{min-height:76px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:7px 5px;text-align:left;color:var(--text);display:flex;flex-direction:column;gap:5px}.calendar-day.muted{opacity:.38}.calendar-day.today{border:2px solid var(--brand)}.calendar-day.selected{background:var(--brand-soft);border-color:var(--brand)}.calendar-day .day-num{font-size:12px;font-weight:700}.calendar-marks{display:flex;flex-wrap:wrap;gap:3px}.calendar-mark{width:7px;height:7px;border-radius:50%;background:var(--brand)}.calendar-mark.done{background:var(--ok)}.calendar-year{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.year-month{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface);text-align:left;color:var(--text)}.year-month b{display:block;margin-bottom:6px}.year-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.year-dots i{height:5px;border-radius:4px;background:var(--line)}.year-dots i.has{background:var(--ok)}.selected-day-list{margin-top:14px}.reward-note{background:linear-gradient(135deg,rgba(67,173,120,.12),rgba(79,109,245,.10));border:1px solid color-mix(in srgb,var(--leaf) 35%,var(--line));border-radius:16px;padding:14px;margin-top:14px;font-size:13px;line-height:1.65}.tutorial{position:fixed;inset:0;z-index:40;background:rgba(12,18,30,.62);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}.tutorial-box{max-width:430px;width:100%;background:var(--surface);border-radius:24px;padding:24px;box-shadow:0 20px 80px rgba(0,0,0,.25)}.tutorial-step{font-size:12px;color:var(--brand);font-weight:800;letter-spacing:.08em}.tutorial-emoji{font-size:52px;margin:14px 0}.tutorial-box h2{font-size:23px;margin:0 0 8px}.tutorial-box p{color:var(--muted);line-height:1.65;font-size:14px}.tutorial-actions{display:flex;gap:8px;margin-top:22px}.tutorial-actions>*{flex:1}
+@media(max-width:560px){.stats-grid{gap:7px}.stat-card{padding:11px}.stat-card b{font-size:20px}.stat-card small{font-size:10.5px}.dday-form{grid-template-columns:1fr 125px}.dday-form button{grid-column:1/-1}.calendar-day{min-height:58px;padding:5px 3px}.calendar-year{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-toolbar strong{font-size:16px}}
+
 [hidden]{display:none!important}
-#auth,#onb{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;
+#auth{position:fixed;inset:0;z-index:20;min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;
+  overflow:auto;background:rgba(10,15,30,.58);backdrop-filter:blur(8px)}
+#onb{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;
   background:radial-gradient(900px 500px at 20% -10%,var(--brand-soft),transparent),var(--bg)}
+.auth-box{background:var(--bg);border-radius:22px;padding:18px;width:100%;max-width:440px;box-shadow:var(--shadow)}
+.auth-close{display:flex;justify-content:flex-end;margin-bottom:8px}
+.auth-close button{background:var(--brand-soft);color:var(--brand);border-radius:9px;padding:7px 12px;font-weight:700}
+.security-note{font-size:12px;line-height:1.55;color:var(--muted);background:var(--bg);padding:11px 12px;border-radius:10px;margin-top:12px}
+.account-actions{display:flex;gap:8px;margin-top:14px}
+.account-actions button{flex:1}
 .auth-box{width:100%;max-width:400px}
 .logo{font-size:54px;text-align:center;margin-bottom:6px}
 .auth-box h1{text-align:center;font-size:26px}
@@ -141,15 +161,16 @@ details.rules b{color:var(--ok)}details.rules b.neg{color:var(--danger)}
 </style>
 </head>
 <body>
-<div id="auth">
+<div id="auth" hidden>
   <div class="auth-box">
+    <div class="auth-close"><button type="button" id="closeAuth">닫기</button></div>
     <div style="text-align:right;margin-bottom:10px"><select class="langpick" style="width:auto;padding:8px 12px;font-size:13px"></select></div>
     <div class="logo" id="logoSvg"></div>
     <h1>스터디 플래너</h1>
-    <p class="sub">공부할수록 식물이 자라요</p>
+    <p class="sub">먼저 둘러보고, 설정에서 간편하게 로그인할 수 있어요</p>
     <div class="card">
       <div class="tabs"><button class="on" id="tLogin">로그인</button><button id="tSignup">회원가입</button></div>
-      <label>아이디</label><input id="aId" autocomplete="username" placeholder="영문/숫자 3자 이상">
+      <label>이메일</label><input id="aId" type="email" autocomplete="email" placeholder="name@example.com">
       <div id="nameBox" hidden><label>닉네임</label><input id="aName" placeholder="표시될 이름"></div>
       <label>비밀번호</label><input id="aPw" type="password" autocomplete="current-password" placeholder="6자 이상">
       <button class="btn block" style="margin-top:18px" id="aGo">로그인</button>
@@ -159,6 +180,7 @@ details.rules b{color:var(--ok)}details.rules b.neg{color:var(--danger)}
         <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
         Google로 계속하기</button>
       <p class="err" id="aErr"></p>
+      <p class="security-note">보안 안내: 계정은 Firebase Authentication에서 관리하고 비밀번호 원문은 앱이나 공부 데이터베이스에 저장하지 않습니다. 공부 데이터는 로그인한 계정의 UID에 연결해 Firestore에 저장합니다.</p>
     </div>
   </div>
 </div>
@@ -194,7 +216,7 @@ details.rules b{color:var(--ok)}details.rules b.neg{color:var(--danger)}
     <p class="err" id="oErr"></p>
   </div>
 </div>
-<div id="appRoot" hidden>
+<div id="appRoot">
 <div class="app">
 
   <section class="view active" id="v-today">
@@ -206,9 +228,43 @@ details.rules b{color:var(--ok)}details.rules b.neg{color:var(--danger)}
       <div class="bar"><i id="heroBar" style="width:0"></i></div>
       <button class="btn" id="calBtn">캘린더로 알림 받기</button>
     </div>
-    <div class="card" style="margin-top:16px" id="todayList"></div>
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">🔥</span><b id="streakCount">0일</b><small>연속 공부 기록</small></div>
+      <div class="stat-card"><span class="stat-icon">⭐</span><b id="pointCount">0P</b><small>모은 포인트</small></div>
+      <div class="stat-card"><span class="stat-icon">🌿</span><b id="completedCount">0개</b><small>완료한 할 일</small></div>
+    </div>
+    <h2>오늘의 할 일</h2>
+    <div class="card" style="margin-top:12px" id="todayList"></div>
+    <h2>디데이</h2>
+    <div class="card">
+      <div id="ddayList"><p class="empty">중요한 시험이나 목표 날짜를 등록해 봐.</p></div>
+      <div class="dday-form" style="margin-top:12px">
+        <div><label style="margin-top:0">목표 이름</label><input id="dTitle" placeholder="예: 기말고사"></div>
+        <div><label style="margin-top:0">목표 날짜</label><input id="dDate" type="date"></div>
+        <button class="btn" id="addDday">디데이 추가</button>
+      </div>
+    </div>
     <h2>이번 주 계획</h2>
     <div id="weekList"></div>
+  </section>
+
+  <section class="view" id="v-calendar">
+    <h1>공부 캘린더</h1><p class="sub">예정한 일과 완료한 기록을 한눈에 확인해 봐.</p>
+    <div class="card" style="margin-top:18px">
+      <div class="calendar-toolbar">
+        <button class="mini" id="calPrev">이전</button>
+        <strong id="calTitle"></strong>
+        <button class="mini" id="calNext">다음</button>
+      </div>
+      <div class="row" style="margin-bottom:14px">
+        <button class="mini" id="calToday">이번 달</button>
+        <button class="mini" id="calModeMonth">월간 보기</button>
+        <button class="mini" id="calModeYear">연간 보기</button>
+      </div>
+      <div id="calendarContent"></div>
+      <div class="selected-day-list" id="selectedDayList"></div>
+      <p class="hint" style="margin:14px 0 0">초록 점은 완료한 할 일, 보라색 점은 예정된 할 일이야. 과거 기록은 할 일을 완료한 날짜부터 표시돼.</p>
+    </div>
   </section>
 
   <section class="view" id="v-add">
@@ -241,12 +297,18 @@ details.rules b{color:var(--ok)}details.rules b.neg{color:var(--danger)}
     <div class="card" style="margin-top:18px">
       <div class="profile">
         <div class="avatar" id="pEmoji"></div>
-        <div class="who"><small>아이디</small><b id="pId"></b><span class="grade" id="pGrade"></span></div>
-        <button class="mini" id="logoutBtn">로그아웃</button>
+        <div class="who"><small id="accountState">현재 기기에서 사용 중</small><b id="pId">게스트</b><span class="grade" id="pGrade"></span></div>
       </div>
+      <div class="account-actions" id="guestActions">
+        <button class="btn" id="openLogin">로그인</button>
+        <button class="btn ghost" id="openSignup">회원가입</button>
+      </div>
+      <button class="mini danger" id="logoutBtn" hidden>로그아웃</button>
+      <p class="security-note">로그인하면 공부 데이터가 Firebase에 계정별로 저장되어 다른 기기에서도 불러올 수 있습니다. 다른 사용자는 보안 규칙에 따라 내 데이터에 접근할 수 없습니다. 프로젝트 관리자는 서비스 운영상 데이터에 접근할 수 있으므로 비밀번호 등 민감한 정보는 공부 데이터에 적지 마세요.</p>
       <div class="gbar"><i id="pBar" style="width:0"></i></div>
       <p class="gnote" id="pNote"></p>
       <div class="ladder" id="pLadder"></div>
+      <div class="reward-note"><b>🎁 포인트는 어디에 쓰나요?</b><br>포인트가 쌓이면 식물이 씨앗 → 새싹 → 잎 → 꽃 → 나무로 성장해요. 즉, 포인트는 공부한 노력을 눈에 보이는 성장으로 바꾸는 경험치예요. 다음 단계의 식물 모습을 해금하는 데 사용돼요.</div>
       <details class="rules"><summary>포인트 쌓는 법</summary>
         <div class="body"><ul>
           <li>마감 7일 이상 전에 완료 <b>+20</b></li>
@@ -255,6 +317,13 @@ details.rules b{color:var(--ok)}details.rules b.neg{color:var(--danger)}
           <li>마감이 지난 뒤 완료 <b class="neg">-5</b></li>
         </ul></div></details>
     </div>
+    <h2>알림과 공유</h2>
+    <div class="card">
+      <p class="hint" style="margin:0 0 12px">브라우저 알림은 사이트가 열려 있을 때 마감 알림을 보여줘요. 브라우저를 닫아도 받으려면 캘린더 알림을 함께 사용해 주세요.</p>
+      <button class="btn block" id="enableNotifications">브라우저 알림 켜기</button>
+      <button class="btn ghost block" id="sharePlan" style="margin-top:9px">친구에게 계획 공유하기</button>
+    </div>
+
     <h2>언어</h2>
     <div class="card"><select class="langpick"></select></div>
 
@@ -286,20 +355,48 @@ details.rules b{color:var(--ok)}details.rules b.neg{color:var(--danger)}
 
 <nav id="nav">
   <button data-v="today" class="active"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>오늘</button>
+  <button data-v="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>캘린더</button>
   <button data-v="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>할 일 추가</button>
   <button data-v="todo"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>해야 할 일</button>
   <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>설정</button>
 </nav>
 </div>
 <div class="toast" id="toast"></div>
+<div class="tutorial" id="tutorial" hidden>
+  <div class="tutorial-box">
+    <div class="tutorial-step" id="tutorialStep">START GUIDE · 1/3</div>
+    <div class="tutorial-emoji" id="tutorialEmoji">🌱</div>
+    <h2 id="tutorialTitle">작은 공부가 큰 성장으로!</h2>
+    <p id="tutorialText">할 일을 완료하면 포인트를 얻고, 나만의 식물이 자라나요.</p>
+    <div class="tutorial-actions"><button class="btn ghost" id="tutorialSkip">건너뛰기</button><button class="btn" id="tutorialNext">다음</button></div>
+  </div>
+</div>
 
-<script src="https://accounts.google.com/gsi/client" async defer onload="window.gsiReady=true;window.initGoogle&&initGoogle()" onerror="window.gsiFailed=true;window.showGoogleError&&showGoogleError()"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCIGcoIEmK7QaaritUxLIYCubL7nsQrXWQ",
+  authDomain: "study-planner-d721e.firebaseapp.com",
+  projectId: "study-planner-d721e",
+  storageBucket: "study-planner-d721e.firebasestorage.app",
+  messagingSenderId: "575870606417",
+  appId: "1:575870606417:web:4a0d2481a476d897eb2c70",
+  measurementId: "G-540GZ8EVQT"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
+let pendingGuestData = null;
+let cloudSaveQueue = Promise.resolve();
+
 const KEY='study-planner-v2';
 let LANG='ko';try{LANG=localStorage.getItem('sp-lang')||'ko'}catch(e){}
 const LANGS={ko:'한국어',en:'English',ja:'日本語',zh:'中文',es:'Español'};
 if(!LANGS[LANG])LANG='ko';
-const TR={"en": {"스터디 플래너": "Study Planner", "공부할수록 식물이 자라요": "Study more, grow your plant", "로그인": "Log in", "회원가입": "Sign up", "아이디": "Username", "영문/숫자 3자 이상": "3+ letters or numbers", "닉네임": "Nickname", "표시될 이름": "Display name", "비밀번호": "Password", "6자 이상": "6+ characters", "또는": "or", "Google로 계속하기": "Continue with Google", "오늘": "Today", "오늘 남은 공부 시간": "Study time left today", "캘린더로 알림 받기": "Get calendar reminders", "이번 주 계획": "This week", "할 일 추가": "Add task", "제목": "Title", "예: 수학 문제집 3단원": "e.g. Math workbook ch. 3", "과목": "Subject", "마감 날짜": "Due date", "마감 시간": "Due time", "예상 소요 시간 (시간)": "Estimated time (hours)", "세부 단계 (한 줄에 하나, 비워도 돼)": "Steps (one per line, optional)", "문제 풀기\n오답 정리": "Solve problems\nReview mistakes", "해야 할 일": "To do", "설정": "Settings", "로그아웃": "Log out", "포인트 쌓는 법": "How to earn points", "마감 7일 이상 전에 완료": "Done 7+ days early", "5일 전": "5 days early", "· 3일 전": "· 3 days", "· 1일 전": "· 1 day", "마감 당일": "Due day", "마감이 지난 뒤 완료": "Done after the deadline", "언어": "Language", "+ 과목 추가": "+ Add subject", "평일 공부 가능 시간": "Weekday study hours", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "Leave out class, meals and sleep. \"Core\" slots get filled first.", "주말 공부 가능 시간": "Weekend study hours", "+ 시간 추가": "+ Add slot", "데이터": "Data", "모든 데이터 초기화": "Reset all data", "시간": "h", "남은 공부": "Study left", "배정 없음": "Nothing scheduled", "비어 있는 날이야": "A free day", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "Nothing scheduled for the rest of today.<br>Add tasks in the Add task tab.", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "No tasks yet. Add some in the Add task tab.", "삭제": "Delete", "핵심": "Core", "새 과목": "New subject", "모든 데이터를 초기화할까요?": "Reset all data?", "초기화했어요": "Data reset", "제목을 입력해줘": "Please enter a title", "할 일을 추가했어요": "Task added", "알림 받을 할 일이 없어요": "No tasks to remind you of", "아이디는 3자 이상이어야 해요": "Username must be at least 3 characters", "비밀번호는 6자 이상이어야 해요": "Password must be at least 6 characters", "이미 있는 아이디예요": "That username is taken", "아이디 또는 비밀번호가 맞지 않아요": "Wrong username or password", "가입을 환영해요": "Welcome aboard", "구글 로그인 완료": "Signed in with Google", "구글 로그인에 실패했어요": "Google sign-in failed", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "Set GOOGLE_CLIENT_ID to enable Google sign-in", "씨앗": "Seed", "새싹": "Sprout", "잎": "Leaf", "식물": "Plant", "꽃": "Flower", "큰 나무": "Big Tree", "사과나무": "Apple Tree", "{0}개 · {1}시간": "{0} task(s) · {1}h", "남은 일 {0}개": "{0} left", "남은 일 {0}개 · 총 {1}시간": "{0} left · {1}h total", "{0}점": "{0} pts", "{0}점 · {1}까지 {2}점 남았어요": "{0} pts · {2} pts to {1}", "{0}점 · 최고 등급이에요!": "{0} pts · Top grade!", "{0} ({1}점~)": "{0} ({1} pts+)", "어떤 과목을 공부해?": "Which subjects do you study?", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "Enter your subjects and pick a color for each. Colors help tell tasks apart.", "예: 수학": "e.g. Math", "나중에 설정에서 언제든 바꿀 수 있어요": "You can change this anytime in Settings later", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "Whatever you choose now can be edited freely in the Settings tab. No pressure!", "다음": "Next", "이전": "Back", "시작하기": "Get started", "생일이 언제야?": "When's your birthday?", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "We'll work out the sleep you need for your age and plan study time around it.", "생일": "Birthday", "일어나는 시간": "Wake-up time", "학교·수업이 끝나는 시간": "School / class ends at", "공부 가능한 시간을 정하자": "Set your study hours", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "Suggested so you still get enough sleep. Feel free to edit.", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "Age {0} · Recommended sleep {1}h · Bedtime {2}", "과목을 하나 이상 입력해줘": "Enter at least one subject", "생일을 입력해줘": "Please enter your birthday", "올바른 생일이 아니에요": "That birthday doesn't look right", "공부 가능 시간을 하나 이상 넣어줘": "Add at least one study slot", "수면과 생일": "Sleep & birthday", "공부 시간 다시 추천받기": "Re-suggest study hours", "다시 추천했어요": "Suggestions updated"}, "ja": {"스터디 플래너": "スタディプランナー", "공부할수록 식물이 자라요": "勉強するほど植物が育つよ", "로그인": "ログイン", "회원가입": "新規登録", "아이디": "ユーザーID", "영문/숫자 3자 이상": "英数字3文字以上", "닉네임": "ニックネーム", "표시될 이름": "表示される名前", "비밀번호": "パスワード", "6자 이상": "6文字以上", "또는": "または", "Google로 계속하기": "Googleで続ける", "오늘": "今日", "오늘 남은 공부 시간": "今日の残り勉強時間", "캘린더로 알림 받기": "カレンダーで通知を受け取る", "이번 주 계획": "今週の計画", "할 일 추가": "タスクを追加", "제목": "タイトル", "예: 수학 문제집 3단원": "例：数学の問題集 第3章", "과목": "科目", "마감 날짜": "締切日", "마감 시간": "締切時刻", "예상 소요 시간 (시간)": "予想所要時間（時間）", "세부 단계 (한 줄에 하나, 비워도 돼)": "詳細ステップ（1行に1つ、空欄でもOK）", "문제 풀기\n오답 정리": "問題を解く\n間違い直し", "해야 할 일": "やること", "설정": "設定", "로그아웃": "ログアウト", "포인트 쌓는 법": "ポイントの貯め方", "마감 7일 이상 전에 완료": "締切7日以上前に完了", "5일 전": "5日前", "· 3일 전": "· 3日前", "· 1일 전": "· 1日前", "마감 당일": "締切当日", "마감이 지난 뒤 완료": "締切後に完了", "언어": "言語", "+ 과목 추가": "＋科目を追加", "평일 공부 가능 시간": "平日の勉強可能時間", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "授業・食事・睡眠の時間は入れないでね。「重点」は先に埋める時間だよ。", "주말 공부 가능 시간": "週末の勉強可能時間", "+ 시간 추가": "＋時間を追加", "데이터": "データ", "모든 데이터 초기화": "すべてのデータを初期化", "시간": "時間", "남은 공부": "残り勉強", "배정 없음": "予定なし", "비어 있는 날이야": "空いている日だよ", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "今日の残り時間に予定されたタスクはないよ。<br>「タスクを追加」タブで追加してね。", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "タスクがまだないよ。「タスクを追加」タブで入れてね。", "삭제": "削除", "핵심": "重点", "새 과목": "新しい科目", "모든 데이터를 초기화할까요?": "すべてのデータを初期化しますか？", "초기화했어요": "初期化しました", "제목을 입력해줘": "タイトルを入力してね", "할 일을 추가했어요": "タスクを追加したよ", "알림 받을 할 일이 없어요": "通知するタスクがないよ", "아이디는 3자 이상이어야 해요": "ユーザーIDは3文字以上必要です", "비밀번호는 6자 이상이어야 해요": "パスワードは6文字以上必要です", "이미 있는 아이디예요": "このIDは既に使われています", "아이디 또는 비밀번호가 맞지 않아요": "IDまたはパスワードが違います", "가입을 환영해요": "ようこそ", "구글 로그인 완료": "Googleでログインしました", "구글 로그인에 실패했어요": "Googleログインに失敗しました", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "GOOGLE_CLIENT_IDを設定するとGoogleログインが使えます", "씨앗": "種", "새싹": "新芽", "잎": "葉", "식물": "植物", "꽃": "花", "큰 나무": "大きな木", "사과나무": "リンゴの木", "{0}개 · {1}시간": "{0}件・{1}時間", "남은 일 {0}개": "残り{0}件", "남은 일 {0}개 · 총 {1}시간": "残り{0}件・合計{1}時間", "{0}점": "{0}ポイント", "{0}점 · {1}까지 {2}점 남았어요": "{0}ポイント・{1}まであと{2}ポイント", "{0}점 · 최고 등급이에요!": "{0}ポイント・最高ランクです！", "{0} ({1}점~)": "{0}（{1}ポイント〜）", "어떤 과목을 공부해?": "どの科目を勉強する？", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "科目名を入力して色を選んでね。色はタスクの区別に使うよ。", "예: 수학": "例：数学", "나중에 설정에서 언제든 바꿀 수 있어요": "あとで設定からいつでも変更できます", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "今決めた内容は設定タブで自由に直せるよ。気楽にいこう！", "다음": "次へ", "이전": "戻る", "시작하기": "はじめる", "생일이 언제야?": "誕生日はいつ？", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "年齢に合った推奨睡眠時間を計算して、勉強時間を組むね。", "생일": "誕生日", "일어나는 시간": "起きる時間", "학교·수업이 끝나는 시간": "学校・授業が終わる時間", "공부 가능한 시간을 정하자": "勉強できる時間を決めよう", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "睡眠時間を守れるように提案したよ。自由に直してね。", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "{0}歳・推奨睡眠{1}時間・就寝{2}", "과목을 하나 이상 입력해줘": "科目を1つ以上入力してね", "생일을 입력해줘": "誕生日を入力してね", "올바른 생일이 아니에요": "正しい誕生日ではありません", "공부 가능 시간을 하나 이상 넣어줘": "勉強できる時間を1つ以上入れてね", "수면과 생일": "睡眠と誕生日", "공부 시간 다시 추천받기": "勉強時間を再提案してもらう", "다시 추천했어요": "再提案したよ"}, "zh": {"스터디 플래너": "学习计划", "공부할수록 식물이 자라요": "学得越多，植物长得越大", "로그인": "登录", "회원가입": "注册", "아이디": "用户名", "영문/숫자 3자 이상": "至少3个字母或数字", "닉네임": "昵称", "표시될 이름": "显示名称", "비밀번호": "密码", "6자 이상": "至少6个字符", "또는": "或", "Google로 계속하기": "使用 Google 继续", "오늘": "今天", "오늘 남은 공부 시간": "今天剩余学习时间", "캘린더로 알림 받기": "通过日历获取提醒", "이번 주 계획": "本周计划", "할 일 추가": "添加任务", "제목": "标题", "예: 수학 문제집 3단원": "例如：数学练习册第3单元", "과목": "科目", "마감 날짜": "截止日期", "마감 시간": "截止时间", "예상 소요 시간 (시간)": "预计耗时（小时）", "세부 단계 (한 줄에 하나, 비워도 돼)": "详细步骤（每行一个，可留空）", "문제 풀기\n오답 정리": "做题\n整理错题", "해야 할 일": "待办", "설정": "设置", "로그아웃": "退出登录", "포인트 쌓는 법": "如何获得积分", "마감 7일 이상 전에 완료": "截止前7天以上完成", "5일 전": "提前5天", "· 3일 전": "· 提前3天", "· 1일 전": "· 提前1天", "마감 당일": "截止当天", "마감이 지난 뒤 완료": "截止后完成", "언어": "语言", "+ 과목 추가": "+ 添加科目", "평일 공부 가능 시간": "工作日可学习时间", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "不要填入上课、吃饭、睡觉的时间。“核心”时段会优先安排。", "주말 공부 가능 시간": "周末可学习时间", "+ 시간 추가": "+ 添加时段", "데이터": "数据", "모든 데이터 초기화": "重置所有数据", "시간": "小时", "남은 공부": "剩余学习", "배정 없음": "暂无安排", "비어 있는 날이야": "空闲的一天", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "今天剩余时间没有安排任务。<br>去“添加任务”页添加吧。", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "还没有任务，去“添加任务”页添加吧。", "삭제": "删除", "핵심": "核心", "새 과목": "新科目", "모든 데이터를 초기화할까요?": "要重置所有数据吗？", "초기화했어요": "已重置", "제목을 입력해줘": "请输入标题", "할 일을 추가했어요": "已添加任务", "알림 받을 할 일이 없어요": "没有需要提醒的任务", "아이디는 3자 이상이어야 해요": "用户名至少需要3个字符", "비밀번호는 6자 이상이어야 해요": "密码至少需要6个字符", "이미 있는 아이디예요": "该用户名已被使用", "아이디 또는 비밀번호가 맞지 않아요": "用户名或密码不正确", "가입을 환영해요": "欢迎加入", "구글 로그인 완료": "已通过 Google 登录", "구글 로그인에 실패했어요": "Google 登录失败", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "设置 GOOGLE_CLIENT_ID 后才能使用 Google 登录", "씨앗": "种子", "새싹": "嫩芽", "잎": "叶子", "식물": "植物", "꽃": "花", "큰 나무": "大树", "사과나무": "苹果树", "{0}개 · {1}시간": "{0}项 · {1}小时", "남은 일 {0}개": "剩余 {0} 项", "남은 일 {0}개 · 총 {1}시간": "剩余 {0} 项 · 共 {1} 小时", "{0}점": "{0}积分", "{0}점 · {1}까지 {2}점 남았어요": "{0}积分 · 距离{1}还差{2}积分", "{0}점 · 최고 등급이에요!": "{0}积分 · 已是最高等级！", "{0} ({1}점~)": "{0}（{1}积分起）", "어떤 과목을 공부해?": "你要学习哪些科目？", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "填写科目名称并选择颜色，颜色用来区分任务。", "예: 수학": "例如：数学", "나중에 설정에서 언제든 바꿀 수 있어요": "之后可随时在设置中修改", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "现在选的内容都能在设置页随意修改，不用有压力！", "다음": "下一步", "이전": "上一步", "시작하기": "开始", "생일이 언제야?": "你的生日是哪天？", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "我们会按你的年龄计算建议睡眠时间，并据此安排学习时间。", "생일": "生日", "일어나는 시간": "起床时间", "학교·수업이 끝나는 시간": "放学/下课时间", "공부 가능한 시간을 정하자": "来设定可学习的时间", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "已为保证睡眠时间而推荐，可自行修改。", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "{0}岁 · 建议睡眠 {1} 小时 · 就寝 {2}", "과목을 하나 이상 입력해줘": "请至少填写一个科目", "생일을 입력해줘": "请输入生日", "올바른 생일이 아니에요": "生日不正确", "공부 가능 시간을 하나 이상 넣어줘": "请至少添加一个学习时段", "수면과 생일": "睡眠与生日", "공부 시간 다시 추천받기": "重新推荐学习时间", "다시 추천했어요": "已重新推荐"}, "es": {"스터디 플래너": "Planificador de estudio", "공부할수록 식물이 자라요": "Estudia más y tu planta crecerá", "로그인": "Iniciar sesión", "회원가입": "Registrarse", "아이디": "Usuario", "영문/숫자 3자 이상": "3 o más letras o números", "닉네임": "Apodo", "표시될 이름": "Nombre visible", "비밀번호": "Contraseña", "6자 이상": "6 o más caracteres", "또는": "o", "Google로 계속하기": "Continuar con Google", "오늘": "Hoy", "오늘 남은 공부 시간": "Tiempo de estudio restante hoy", "캘린더로 알림 받기": "Recibir recordatorios en el calendario", "이번 주 계획": "Plan de esta semana", "할 일 추가": "Añadir tarea", "제목": "Título", "예: 수학 문제집 3단원": "p. ej.: cuaderno de mates, tema 3", "과목": "Asignatura", "마감 날짜": "Fecha límite", "마감 시간": "Hora límite", "예상 소요 시간 (시간)": "Tiempo estimado (horas)", "세부 단계 (한 줄에 하나, 비워도 돼)": "Pasos (uno por línea, opcional)", "문제 풀기\n오답 정리": "Resolver problemas\nRepasar errores", "해야 할 일": "Pendientes", "설정": "Ajustes", "로그아웃": "Cerrar sesión", "포인트 쌓는 법": "Cómo ganar puntos", "마감 7일 이상 전에 완료": "Completada 7+ días antes", "5일 전": "5 días antes", "· 3일 전": "· 3 días", "· 1일 전": "· 1 día", "마감 당일": "Día límite", "마감이 지난 뒤 완료": "Completada tras el plazo", "언어": "Idioma", "+ 과목 추가": "+ Añadir asignatura", "평일 공부 가능 시간": "Horas de estudio entre semana", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "No incluyas clases, comidas ni sueño. Las franjas \"Clave\" se llenan primero.", "주말 공부 가능 시간": "Horas de estudio en fin de semana", "+ 시간 추가": "+ Añadir franja", "데이터": "Datos", "모든 데이터 초기화": "Restablecer todos los datos", "시간": "h", "남은 공부": "Estudio restante", "배정 없음": "Nada programado", "비어 있는 날이야": "Un día libre", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "No hay nada programado para el resto de hoy.<br>Añade tareas en la pestaña Añadir tarea.", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "Aún no hay tareas. Añade algunas en la pestaña Añadir tarea.", "삭제": "Eliminar", "핵심": "Clave", "새 과목": "Nueva asignatura", "모든 데이터를 초기화할까요?": "¿Restablecer todos los datos?", "초기화했어요": "Datos restablecidos", "제목을 입력해줘": "Escribe un título", "할 일을 추가했어요": "Tarea añadida", "알림 받을 할 일이 없어요": "No hay tareas para recordar", "아이디는 3자 이상이어야 해요": "El usuario debe tener al menos 3 caracteres", "비밀번호는 6자 이상이어야 해요": "La contraseña debe tener al menos 6 caracteres", "이미 있는 아이디예요": "Ese usuario ya existe", "아이디 또는 비밀번호가 맞지 않아요": "Usuario o contraseña incorrectos", "가입을 환영해요": "¡Bienvenido!", "구글 로그인 완료": "Sesión iniciada con Google", "구글 로그인에 실패했어요": "Error al iniciar sesión con Google", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "Configura GOOGLE_CLIENT_ID para usar Google", "씨앗": "Semilla", "새싹": "Brote", "잎": "Hoja", "식물": "Planta", "꽃": "Flor", "큰 나무": "Árbol grande", "사과나무": "Manzano", "{0}개 · {1}시간": "{0} tarea(s) · {1} h", "남은 일 {0}개": "{0} pendientes", "남은 일 {0}개 · 총 {1}시간": "{0} pendientes · {1} h en total", "{0}점": "{0} pts", "{0}점 · {1}까지 {2}점 남았어요": "{0} pts · faltan {2} pts para {1}", "{0}점 · 최고 등급이에요!": "{0} pts · ¡Nivel máximo!", "{0} ({1}점~)": "{0} ({1}+ pts)", "어떤 과목을 공부해?": "¿Qué asignaturas estudias?", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "Escribe tus asignaturas y elige un color para cada una. Los colores ayudan a distinguir las tareas.", "예: 수학": "p. ej.: Matemáticas", "나중에 설정에서 언제든 바꿀 수 있어요": "Puedes cambiarlo cuando quieras en Ajustes", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "Lo que elijas ahora se puede editar libremente en Ajustes. ¡Sin presión!", "다음": "Siguiente", "이전": "Atrás", "시작하기": "Empezar", "생일이 언제야?": "¿Cuándo es tu cumpleaños?", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "Calcularemos el sueño recomendado para tu edad y planificaremos el estudio a partir de ahí.", "생일": "Cumpleaños", "일어나는 시간": "Hora de levantarte", "학교·수업이 끝나는 시간": "Hora en que terminan las clases", "공부 가능한 시간을 정하자": "Define tu horario de estudio", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "Sugerido para que duermas lo suficiente. Puedes editarlo.", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "{0} años · Sueño recomendado {1} h · Dormir a las {2}", "과목을 하나 이상 입력해줘": "Escribe al menos una asignatura", "생일을 입력해줘": "Escribe tu cumpleaños", "올바른 생일이 아니에요": "Ese cumpleaños no parece correcto", "공부 가능 시간을 하나 이상 넣어줘": "Añade al menos una franja de estudio", "수면과 생일": "Sueño y cumpleaños", "공부 시간 다시 추천받기": "Volver a sugerir horario", "다시 추천했어요": "Sugerencias actualizadas"}};
+const TR={"en": {"스터디 플래너": "Study Planner", "공부할수록 식물이 자라요": "Study more, grow your plant", "로그인": "Log in", "회원가입": "Sign up", "아이디": "Username", "영문/숫자 3자 이상": "3+ letters or numbers", "닉네임": "Nickname", "표시될 이름": "Display name", "비밀번호": "Password", "6자 이상": "6+ characters", "또는": "or", "Google로 계속하기": "Continue with Google", "오늘": "Today", "오늘 남은 공부 시간": "Study time left today", "캘린더로 알림 받기": "Get calendar reminders", "이번 주 계획": "This week", "할 일 추가": "Add task", "제목": "Title", "예: 수학 문제집 3단원": "e.g. Math workbook ch. 3", "과목": "Subject", "마감 날짜": "Due date", "마감 시간": "Due time", "예상 소요 시간 (시간)": "Estimated time (hours)", "세부 단계 (한 줄에 하나, 비워도 돼)": "Steps (one per line, optional)", "문제 풀기\n오답 정리": "Solve problems\nReview mistakes", "해야 할 일": "To do", "설정": "Settings", "로그아웃": "Log out", "포인트 쌓는 법": "How to earn points", "마감 7일 이상 전에 완료": "Done 7+ days early", "5일 전": "5 days early", "· 3일 전": "· 3 days", "· 1일 전": "· 1 day", "마감 당일": "Due day", "마감이 지난 뒤 완료": "Done after the deadline", "언어": "Language", "+ 과목 추가": "+ Add subject", "평일 공부 가능 시간": "Weekday study hours", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "Leave out class, meals and sleep. \"Core\" slots get filled first.", "주말 공부 가능 시간": "Weekend study hours", "+ 시간 추가": "+ Add slot", "데이터": "Data", "모든 데이터 초기화": "Reset all data", "시간": "h", "남은 공부": "Study left", "배정 없음": "Nothing scheduled", "비어 있는 날이야": "A free day", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "Nothing scheduled for the rest of today.<br>Add tasks in the Add task tab.", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "No tasks yet. Add some in the Add task tab.", "삭제": "Delete", "핵심": "Core", "새 과목": "New subject", "모든 데이터를 초기화할까요?": "Reset all data?", "초기화했어요": "Data reset", "제목을 입력해줘": "Please enter a title", "할 일을 추가했어요": "Task added", "알림 받을 할 일이 없어요": "No tasks to remind you of", "아이디는 3자 이상이어야 해요": "Username must be at least 3 characters", "비밀번호는 6자 이상이어야 해요": "Password must be at least 6 characters", "이미 있는 아이디예요": "That username is taken", "이메일 또는 비밀번호가 맞지 않아요": "Wrong username or password", "가입을 환영해요": "Welcome aboard", "구글 로그인 완료": "Signed in with Google", "구글 로그인에 실패했어요": "Google sign-in failed", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "Set GOOGLE_CLIENT_ID to enable Google sign-in", "씨앗": "Seed", "새싹": "Sprout", "잎": "Leaf", "식물": "Plant", "꽃": "Flower", "큰 나무": "Big Tree", "사과나무": "Apple Tree", "{0}개 · {1}시간": "{0} task(s) · {1}h", "남은 일 {0}개": "{0} left", "남은 일 {0}개 · 총 {1}시간": "{0} left · {1}h total", "{0}점": "{0} pts", "{0}점 · {1}까지 {2}점 남았어요": "{0} pts · {2} pts to {1}", "{0}점 · 최고 등급이에요!": "{0} pts · Top grade!", "{0} ({1}점~)": "{0} ({1} pts+)", "어떤 과목을 공부해?": "Which subjects do you study?", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "Enter your subjects and pick a color for each. Colors help tell tasks apart.", "예: 수학": "e.g. Math", "나중에 설정에서 언제든 바꿀 수 있어요": "You can change this anytime in Settings later", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "Whatever you choose now can be edited freely in the Settings tab. No pressure!", "다음": "Next", "이전": "Back", "시작하기": "Get started", "생일이 언제야?": "When's your birthday?", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "We'll work out the sleep you need for your age and plan study time around it.", "생일": "Birthday", "일어나는 시간": "Wake-up time", "학교·수업이 끝나는 시간": "School / class ends at", "공부 가능한 시간을 정하자": "Set your study hours", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "Suggested so you still get enough sleep. Feel free to edit.", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "Age {0} · Recommended sleep {1}h · Bedtime {2}", "과목을 하나 이상 입력해줘": "Enter at least one subject", "생일을 입력해줘": "Please enter your birthday", "올바른 생일이 아니에요": "That birthday doesn't look right", "공부 가능 시간을 하나 이상 넣어줘": "Add at least one study slot", "수면과 생일": "Sleep & birthday", "공부 시간 다시 추천받기": "Re-suggest study hours", "다시 추천했어요": "Suggestions updated"}, "ja": {"스터디 플래너": "スタディプランナー", "공부할수록 식물이 자라요": "勉強するほど植物が育つよ", "로그인": "ログイン", "회원가입": "新規登録", "아이디": "ユーザーID", "영문/숫자 3자 이상": "英数字3文字以上", "닉네임": "ニックネーム", "표시될 이름": "表示される名前", "비밀번호": "パスワード", "6자 이상": "6文字以上", "또는": "または", "Google로 계속하기": "Googleで続ける", "오늘": "今日", "오늘 남은 공부 시간": "今日の残り勉強時間", "캘린더로 알림 받기": "カレンダーで通知を受け取る", "이번 주 계획": "今週の計画", "할 일 추가": "タスクを追加", "제목": "タイトル", "예: 수학 문제집 3단원": "例：数学の問題集 第3章", "과목": "科目", "마감 날짜": "締切日", "마감 시간": "締切時刻", "예상 소요 시간 (시간)": "予想所要時間（時間）", "세부 단계 (한 줄에 하나, 비워도 돼)": "詳細ステップ（1行に1つ、空欄でもOK）", "문제 풀기\n오답 정리": "問題を解く\n間違い直し", "해야 할 일": "やること", "설정": "設定", "로그아웃": "ログアウト", "포인트 쌓는 법": "ポイントの貯め方", "마감 7일 이상 전에 완료": "締切7日以上前に完了", "5일 전": "5日前", "· 3일 전": "· 3日前", "· 1일 전": "· 1日前", "마감 당일": "締切当日", "마감이 지난 뒤 완료": "締切後に完了", "언어": "言語", "+ 과목 추가": "＋科目を追加", "평일 공부 가능 시간": "平日の勉強可能時間", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "授業・食事・睡眠の時間は入れないでね。「重点」は先に埋める時間だよ。", "주말 공부 가능 시간": "週末の勉強可能時間", "+ 시간 추가": "＋時間を追加", "데이터": "データ", "모든 데이터 초기화": "すべてのデータを初期化", "시간": "時間", "남은 공부": "残り勉強", "배정 없음": "予定なし", "비어 있는 날이야": "空いている日だよ", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "今日の残り時間に予定されたタスクはないよ。<br>「タスクを追加」タブで追加してね。", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "タスクがまだないよ。「タスクを追加」タブで入れてね。", "삭제": "削除", "핵심": "重点", "새 과목": "新しい科目", "모든 데이터를 초기화할까요?": "すべてのデータを初期化しますか？", "초기화했어요": "初期化しました", "제목을 입력해줘": "タイトルを入力してね", "할 일을 추가했어요": "タスクを追加したよ", "알림 받을 할 일이 없어요": "通知するタスクがないよ", "아이디는 3자 이상이어야 해요": "ユーザーIDは3文字以上必要です", "비밀번호는 6자 이상이어야 해요": "パスワードは6文字以上必要です", "이미 있는 아이디예요": "このIDは既に使われています", "이메일 또는 비밀번호가 맞지 않아요": "IDまたはパスワードが違います", "가입을 환영해요": "ようこそ", "구글 로그인 완료": "Googleでログインしました", "구글 로그인에 실패했어요": "Googleログインに失敗しました", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "GOOGLE_CLIENT_IDを設定するとGoogleログインが使えます", "씨앗": "種", "새싹": "新芽", "잎": "葉", "식물": "植物", "꽃": "花", "큰 나무": "大きな木", "사과나무": "リンゴの木", "{0}개 · {1}시간": "{0}件・{1}時間", "남은 일 {0}개": "残り{0}件", "남은 일 {0}개 · 총 {1}시간": "残り{0}件・合計{1}時間", "{0}점": "{0}ポイント", "{0}점 · {1}까지 {2}점 남았어요": "{0}ポイント・{1}まであと{2}ポイント", "{0}점 · 최고 등급이에요!": "{0}ポイント・最高ランクです！", "{0} ({1}점~)": "{0}（{1}ポイント〜）", "어떤 과목을 공부해?": "どの科目を勉強する？", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "科目名を入力して色を選んでね。色はタスクの区別に使うよ。", "예: 수학": "例：数学", "나중에 설정에서 언제든 바꿀 수 있어요": "あとで設定からいつでも変更できます", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "今決めた内容は設定タブで自由に直せるよ。気楽にいこう！", "다음": "次へ", "이전": "戻る", "시작하기": "はじめる", "생일이 언제야?": "誕生日はいつ？", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "年齢に合った推奨睡眠時間を計算して、勉強時間を組むね。", "생일": "誕生日", "일어나는 시간": "起きる時間", "학교·수업이 끝나는 시간": "学校・授業が終わる時間", "공부 가능한 시간을 정하자": "勉強できる時間を決めよう", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "睡眠時間を守れるように提案したよ。自由に直してね。", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "{0}歳・推奨睡眠{1}時間・就寝{2}", "과목을 하나 이상 입력해줘": "科目を1つ以上入力してね", "생일을 입력해줘": "誕生日を入力してね", "올바른 생일이 아니에요": "正しい誕生日ではありません", "공부 가능 시간을 하나 이상 넣어줘": "勉強できる時間を1つ以上入れてね", "수면과 생일": "睡眠と誕生日", "공부 시간 다시 추천받기": "勉強時間を再提案してもらう", "다시 추천했어요": "再提案したよ"}, "zh": {"스터디 플래너": "学习计划", "공부할수록 식물이 자라요": "学得越多，植物长得越大", "로그인": "登录", "회원가입": "注册", "아이디": "用户名", "영문/숫자 3자 이상": "至少3个字母或数字", "닉네임": "昵称", "표시될 이름": "显示名称", "비밀번호": "密码", "6자 이상": "至少6个字符", "또는": "或", "Google로 계속하기": "使用 Google 继续", "오늘": "今天", "오늘 남은 공부 시간": "今天剩余学习时间", "캘린더로 알림 받기": "通过日历获取提醒", "이번 주 계획": "本周计划", "할 일 추가": "添加任务", "제목": "标题", "예: 수학 문제집 3단원": "例如：数学练习册第3单元", "과목": "科目", "마감 날짜": "截止日期", "마감 시간": "截止时间", "예상 소요 시간 (시간)": "预计耗时（小时）", "세부 단계 (한 줄에 하나, 비워도 돼)": "详细步骤（每行一个，可留空）", "문제 풀기\n오답 정리": "做题\n整理错题", "해야 할 일": "待办", "설정": "设置", "로그아웃": "退出登录", "포인트 쌓는 법": "如何获得积分", "마감 7일 이상 전에 완료": "截止前7天以上完成", "5일 전": "提前5天", "· 3일 전": "· 提前3天", "· 1일 전": "· 提前1天", "마감 당일": "截止当天", "마감이 지난 뒤 완료": "截止后完成", "언어": "语言", "+ 과목 추가": "+ 添加科目", "평일 공부 가능 시간": "工作日可学习时间", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "不要填入上课、吃饭、睡觉的时间。“核心”时段会优先安排。", "주말 공부 가능 시간": "周末可学习时间", "+ 시간 추가": "+ 添加时段", "데이터": "数据", "모든 데이터 초기화": "重置所有数据", "시간": "小时", "남은 공부": "剩余学习", "배정 없음": "暂无安排", "비어 있는 날이야": "空闲的一天", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "今天剩余时间没有安排任务。<br>去“添加任务”页添加吧。", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "还没有任务，去“添加任务”页添加吧。", "삭제": "删除", "핵심": "核心", "새 과목": "新科目", "모든 데이터를 초기화할까요?": "要重置所有数据吗？", "초기화했어요": "已重置", "제목을 입력해줘": "请输入标题", "할 일을 추가했어요": "已添加任务", "알림 받을 할 일이 없어요": "没有需要提醒的任务", "아이디는 3자 이상이어야 해요": "用户名至少需要3个字符", "비밀번호는 6자 이상이어야 해요": "密码至少需要6个字符", "이미 있는 아이디예요": "该用户名已被使用", "이메일 또는 비밀번호가 맞지 않아요": "用户名或密码不正确", "가입을 환영해요": "欢迎加入", "구글 로그인 완료": "已通过 Google 登录", "구글 로그인에 실패했어요": "Google 登录失败", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "设置 GOOGLE_CLIENT_ID 后才能使用 Google 登录", "씨앗": "种子", "새싹": "嫩芽", "잎": "叶子", "식물": "植物", "꽃": "花", "큰 나무": "大树", "사과나무": "苹果树", "{0}개 · {1}시간": "{0}项 · {1}小时", "남은 일 {0}개": "剩余 {0} 项", "남은 일 {0}개 · 총 {1}시간": "剩余 {0} 项 · 共 {1} 小时", "{0}점": "{0}积分", "{0}점 · {1}까지 {2}점 남았어요": "{0}积分 · 距离{1}还差{2}积分", "{0}점 · 최고 등급이에요!": "{0}积分 · 已是最高等级！", "{0} ({1}점~)": "{0}（{1}积分起）", "어떤 과목을 공부해?": "你要学习哪些科目？", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "填写科目名称并选择颜色，颜色用来区分任务。", "예: 수학": "例如：数学", "나중에 설정에서 언제든 바꿀 수 있어요": "之后可随时在设置中修改", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "现在选的内容都能在设置页随意修改，不用有压力！", "다음": "下一步", "이전": "上一步", "시작하기": "开始", "생일이 언제야?": "你的生日是哪天？", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "我们会按你的年龄计算建议睡眠时间，并据此安排学习时间。", "생일": "生日", "일어나는 시간": "起床时间", "학교·수업이 끝나는 시간": "放学/下课时间", "공부 가능한 시간을 정하자": "来设定可学习的时间", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "已为保证睡眠时间而推荐，可自行修改。", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "{0}岁 · 建议睡眠 {1} 小时 · 就寝 {2}", "과목을 하나 이상 입력해줘": "请至少填写一个科目", "생일을 입력해줘": "请输入生日", "올바른 생일이 아니에요": "生日不正确", "공부 가능 시간을 하나 이상 넣어줘": "请至少添加一个学习时段", "수면과 생일": "睡眠与生日", "공부 시간 다시 추천받기": "重新推荐学习时间", "다시 추천했어요": "已重新推荐"}, "es": {"스터디 플래너": "Planificador de estudio", "공부할수록 식물이 자라요": "Estudia más y tu planta crecerá", "로그인": "Iniciar sesión", "회원가입": "Registrarse", "아이디": "Usuario", "영문/숫자 3자 이상": "3 o más letras o números", "닉네임": "Apodo", "표시될 이름": "Nombre visible", "비밀번호": "Contraseña", "6자 이상": "6 o más caracteres", "또는": "o", "Google로 계속하기": "Continuar con Google", "오늘": "Hoy", "오늘 남은 공부 시간": "Tiempo de estudio restante hoy", "캘린더로 알림 받기": "Recibir recordatorios en el calendario", "이번 주 계획": "Plan de esta semana", "할 일 추가": "Añadir tarea", "제목": "Título", "예: 수학 문제집 3단원": "p. ej.: cuaderno de mates, tema 3", "과목": "Asignatura", "마감 날짜": "Fecha límite", "마감 시간": "Hora límite", "예상 소요 시간 (시간)": "Tiempo estimado (horas)", "세부 단계 (한 줄에 하나, 비워도 돼)": "Pasos (uno por línea, opcional)", "문제 풀기\n오답 정리": "Resolver problemas\nRepasar errores", "해야 할 일": "Pendientes", "설정": "Ajustes", "로그아웃": "Cerrar sesión", "포인트 쌓는 법": "Cómo ganar puntos", "마감 7일 이상 전에 완료": "Completada 7+ días antes", "5일 전": "5 días antes", "· 3일 전": "· 3 días", "· 1일 전": "· 1 día", "마감 당일": "Día límite", "마감이 지난 뒤 완료": "Completada tras el plazo", "언어": "Idioma", "+ 과목 추가": "+ Añadir asignatura", "평일 공부 가능 시간": "Horas de estudio entre semana", "수업, 식사, 취침 시간은 넣지 마. \"핵심\"은 먼저 채울 시간이야.": "No incluyas clases, comidas ni sueño. Las franjas \"Clave\" se llenan primero.", "주말 공부 가능 시간": "Horas de estudio en fin de semana", "+ 시간 추가": "+ Añadir franja", "데이터": "Datos", "모든 데이터 초기화": "Restablecer todos los datos", "시간": "h", "남은 공부": "Estudio restante", "배정 없음": "Nada programado", "비어 있는 날이야": "Un día libre", "오늘 남은 시간에 배정된 할 일이 없어.<br>할 일 추가 탭에서 추가해봐.": "No hay nada programado para el resto de hoy.<br>Añade tareas en la pestaña Añadir tarea.", "할 일이 없어요. 할 일 추가 탭에서 넣어봐.": "Aún no hay tareas. Añade algunas en la pestaña Añadir tarea.", "삭제": "Eliminar", "핵심": "Clave", "새 과목": "Nueva asignatura", "모든 데이터를 초기화할까요?": "¿Restablecer todos los datos?", "초기화했어요": "Datos restablecidos", "제목을 입력해줘": "Escribe un título", "할 일을 추가했어요": "Tarea añadida", "알림 받을 할 일이 없어요": "No hay tareas para recordar", "아이디는 3자 이상이어야 해요": "El usuario debe tener al menos 3 caracteres", "비밀번호는 6자 이상이어야 해요": "La contraseña debe tener al menos 6 caracteres", "이미 있는 아이디예요": "Ese usuario ya existe", "이메일 또는 비밀번호가 맞지 않아요": "Usuario o contraseña incorrectos", "가입을 환영해요": "¡Bienvenido!", "구글 로그인 완료": "Sesión iniciada con Google", "구글 로그인에 실패했어요": "Error al iniciar sesión con Google", "구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요": "Configura GOOGLE_CLIENT_ID para usar Google", "씨앗": "Semilla", "새싹": "Brote", "잎": "Hoja", "식물": "Planta", "꽃": "Flor", "큰 나무": "Árbol grande", "사과나무": "Manzano", "{0}개 · {1}시간": "{0} tarea(s) · {1} h", "남은 일 {0}개": "{0} pendientes", "남은 일 {0}개 · 총 {1}시간": "{0} pendientes · {1} h en total", "{0}점": "{0} pts", "{0}점 · {1}까지 {2}점 남았어요": "{0} pts · faltan {2} pts para {1}", "{0}점 · 최고 등급이에요!": "{0} pts · ¡Nivel máximo!", "{0} ({1}점~)": "{0} ({1}+ pts)", "어떤 과목을 공부해?": "¿Qué asignaturas estudias?", "과목 이름을 적고 색을 골라줘. 색은 할 일을 구분하는 데 써.": "Escribe tus asignaturas y elige un color para cada una. Los colores ayudan a distinguir las tareas.", "예: 수학": "p. ej.: Matemáticas", "나중에 설정에서 언제든 바꿀 수 있어요": "Puedes cambiarlo cuando quieras en Ajustes", "지금 정한 내용은 설정 탭에서 마음대로 고칠 수 있어. 부담 갖지 마!": "Lo que elijas ahora se puede editar libremente en Ajustes. ¡Sin presión!", "다음": "Siguiente", "이전": "Atrás", "시작하기": "Empezar", "생일이 언제야?": "¿Cuándo es tu cumpleaños?", "나이에 맞는 권장 수면 시간을 계산해서 공부 시간을 짜줄게.": "Calcularemos el sueño recomendado para tu edad y planificaremos el estudio a partir de ahí.", "생일": "Cumpleaños", "일어나는 시간": "Hora de levantarte", "학교·수업이 끝나는 시간": "Hora en que terminan las clases", "공부 가능한 시간을 정하자": "Define tu horario de estudio", "수면 시간을 지키도록 추천했어. 마음대로 고쳐도 돼.": "Sugerido para que duermas lo suficiente. Puedes editarlo.", "{0}세 · 권장 수면 {1}시간 · 취침 {2}": "{0} años · Sueño recomendado {1} h · Dormir a las {2}", "과목을 하나 이상 입력해줘": "Escribe al menos una asignatura", "생일을 입력해줘": "Escribe tu cumpleaños", "올바른 생일이 아니에요": "Ese cumpleaños no parece correcto", "공부 가능 시간을 하나 이상 넣어줘": "Añade al menos una franja de estudio", "수면과 생일": "Sueño y cumpleaños", "공부 시간 다시 추천받기": "Volver a sugerir horario", "다시 추천했어요": "Sugerencias actualizadas"}};
 const tr=k=>LANG==='ko'?k:((TR[LANG]&&TR[LANG][k])||TR.en[k]||k);
 const tf=(k,...a)=>tr(k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const _orig=new WeakMap();
@@ -318,9 +415,20 @@ function applyLang(){
   });
 }
 const DAYS={ko:['일','월','화','수','목','금','토'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
-const def=()=>({subjects:[],wd:[],we:[],tasks:[],pts:0,profile:{},onb:false});
+const def=()=>({subjects:[],wd:[],we:[],tasks:[],ddays:[],pts:0,profile:{},onb:false,tutorialSeen:false,notifiedTaskKeys:[]});
 let S=def(),USER=null;
-const save=()=>{if(!USER)return;try{localStorage.setItem(KEY+':'+USER.id,JSON.stringify(S))}catch(e){}};
+const save=()=>{
+  if(!USER)return;
+  if(USER.provider==='guest'){
+    try{localStorage.setItem(KEY+':guest',JSON.stringify(S))}catch(e){}
+    return;
+  }
+  const uid=USER.uid;
+  if(!uid)return;
+  const snapshot=JSON.parse(JSON.stringify(S));
+  cloudSaveQueue=cloudSaveQueue.then(()=>db.collection('users').doc(uid).collection('planner').doc('main').set(snapshot))
+    .catch(e=>{console.error('Firestore save failed',e);toast('클라우드 저장에 실패했어요. 인터넷 연결을 확인해 주세요.');});
+};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const col=n=>(S.subjects.find(x=>x.n===n)||{c:'#999'}).c;
@@ -351,6 +459,84 @@ function taskRow(t,withSteps){
     <button class="chk ${t.done?'on':''}" data-done="${t.id}">${t.done?'✓':''}</button>
     <button class="mini danger" data-del="${t.id}">${tr('삭제')}</button></div>`;
 }
+
+let calCursor=new Date();calCursor.setDate(1);
+let calSelected=iso(new Date()),calMode='month';
+function completedDates(){return [...new Set((S.tasks||[]).filter(t=>t.done&&t.completedAt).map(t=>t.completedAt))].sort()}
+function currentStreak(){
+  const dates=new Set(completedDates());let d=new Date();d.setHours(0,0,0,0);
+  if(!dates.has(iso(d))){d.setDate(d.getDate()-1);if(!dates.has(iso(d)))return 0;}
+  let n=0;while(dates.has(iso(d))&&n<500){n++;d.setDate(d.getDate()-1)}return n;
+}
+function renderDdays(){
+  S.ddays=S.ddays||[];const box=$('ddayList');
+  if(!S.ddays.length){box.innerHTML='<p class="empty">중요한 시험이나 목표 날짜를 등록해 봐.</p>';return}
+  box.innerHTML=S.ddays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((d,i)=>{
+    const diff=Math.ceil((new Date(d.date+'T00:00:00')-new Date(iso(new Date())+'T00:00:00'))/864e5);
+    const label=diff===0?'D-DAY':diff>0?'D-'+diff:'D+'+Math.abs(diff);
+    return `<div class="dday-item"><div class="dday-count">${label}</div><div class="t"><b>${esc(d.title)}</b><small>${d.date}</small></div><button class="mini danger" data-ddel="${esc(d.id)}">삭제</button></div>`;
+  }).join('');
+}
+function tasksOn(date){return S.tasks.filter(t=>t.due===date||t.completedAt===date)}
+function renderCalendar(){
+  const title=$('calTitle'),content=$('calendarContent');
+  if(calMode==='year'){
+    title.textContent=calCursor.getFullYear()+'년';
+    let html='<div class="calendar-year">';
+    for(let m=0;m<12;m++){
+      const first=new Date(calCursor.getFullYear(),m,1),days=new Date(calCursor.getFullYear(),m+1,0).getDate();
+      const marks=Array.from({length:days},(_,i)=>{const key=iso(new Date(calCursor.getFullYear(),m,i+1));return `<i class="${tasksOn(key).length?'has':''}"></i>`}).join('');
+      html+=`<button class="year-month" data-month="${m}"><b>${m+1}월</b><span class="year-dots">${marks}</span></button>`;
+    }
+    content.innerHTML=html+'</div>';$('selectedDayList').innerHTML='';return;
+  }
+  title.textContent=calCursor.getFullYear()+'년 '+(calCursor.getMonth()+1)+'월';
+  const first=new Date(calCursor.getFullYear(),calCursor.getMonth(),1),offset=first.getDay(),days=new Date(calCursor.getFullYear(),calCursor.getMonth()+1,0).getDate();
+  let html='<div class="calendar-grid">'+['일','월','화','수','목','금','토'].map(x=>`<div class="calendar-weekday">${x}</div>`).join('');
+  for(let i=0;i<offset;i++)html+='<div></div>';
+  const today=iso(new Date());
+  for(let n=1;n<=days;n++){
+    const d=new Date(calCursor.getFullYear(),calCursor.getMonth(),n),key=iso(d),ts=tasksOn(key);
+    const marks=ts.slice(0,5).map(t=>`<i class="calendar-mark ${t.done?'done':''}" title="${esc(t.title)}"></i>`).join('');
+    html+=`<button class="calendar-day ${key===today?'today':''} ${key===calSelected?'selected':''}" data-day="${key}"><span class="day-num">${n}</span><span class="calendar-marks">${marks}</span></button>`;
+  }
+  content.innerHTML=html+'</div>';
+  const selected=tasksOn(calSelected);
+  $('selectedDayList').innerHTML=`<h2 style="margin:8px 0 10px">${calSelected} 기록</h2>`+(selected.length?selected.map(t=>`<div class="task ${t.done?'done':''}"><i class="dot" style="background:${col(t.subject)}"></i><div class="t"><b>${esc(t.title)}</b><span>${t.done?'완료':'예정'} · ${esc(t.subject||'')}</span></div></div>`).join(''):'<p class="empty">이 날짜에는 기록된 할 일이 없어요.</p>');
+}
+function showTutorial(){
+  if(S.tutorialSeen)return;
+  let step=0;const data=[['🌱','작은 공부가 큰 성장으로!','할 일을 완료하면 포인트를 얻고, 나만의 식물이 자라나요.'],['🔥','연속 기록을 만들어 봐요','하루에 하나 이상 할 일을 완료하면 공부 기록이 쌓이고, 연속 공부 일수를 확인할 수 있어요.'],['🗓️','계획과 지난 기록을 한눈에','캘린더에서 예정한 일과 완료한 과거 기록을 확인하고, 시험 날짜는 디데이로 등록해 보세요.']];
+  const draw=()=>{const x=data[step];$('tutorialStep').textContent=`START GUIDE · ${step+1}/3`;$('tutorialEmoji').textContent=x[0];$('tutorialTitle').textContent=x[1];$('tutorialText').textContent=x[2];$('tutorialNext').textContent=step===2?'시작하기':'다음'};
+  const close=()=>{$('tutorial').hidden=true;S.tutorialSeen=true;save();};
+  $('tutorialNext').onclick=()=>{if(step<2){step++;draw()}else close()};$('tutorialSkip').onclick=close;$('tutorial').hidden=false;draw();
+}
+function checkBrowserReminders(){
+  if(!('Notification'in window)||Notification.permission!=='granted')return;
+  const now=new Date(),key=iso(now),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  S.notifiedTaskKeys=S.notifiedTaskKeys||[];
+  S.tasks.filter(t=>!t.done&&t.due===key&&t.dueTime===hm).forEach(t=>{
+    const k=String(t.id)+'@'+key;if(S.notifiedTaskKeys.includes(k))return;
+    new Notification('스터디 플래너',{body:`${t.title} 할 시간이에요!`});S.notifiedTaskKeys.push(k);save();
+  });
+}
+function sharePlan(){
+  const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,12);
+  const body='나의 공부 계획 🌱\n'+(open.length?open.map(t=>`• ${t.due} ${t.title}`).join('\n'):'예정된 할 일이 없어요.')+'\n스터디 플래너에서 함께 공부해요!';
+  if(!confirm('할 일 제목과 마감 날짜가 친구에게 공유됩니다. 공유할까요?'))return;
+  if(navigator.share){navigator.share({title:'나의 공부 계획',text:body}).catch(()=>{});}
+  else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(body).then(()=>toast('공유할 내용을 복사했어요')).catch(()=>toast('복사할 수 없어요'));}
+  else toast('이 브라우저에서는 공유 기능을 사용할 수 없어요');
+}
+$('calPrev').onclick=()=>{calCursor.setMonth(calCursor.getMonth()-(calMode==='year'?12:1));renderCalendar()};
+$('calNext').onclick=()=>{calCursor.setMonth(calCursor.getMonth()+(calMode==='year'?12:1));renderCalendar()};
+$('calToday').onclick=()=>{calCursor=new Date();calCursor.setDate(1);calSelected=iso(new Date());calMode='month';renderCalendar()};
+$('calModeMonth').onclick=()=>{calMode='month';renderCalendar()};$('calModeYear').onclick=()=>{calMode='year';renderCalendar()};
+$('calendarContent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.day){calSelected=b.dataset.day;renderCalendar()}else if(b.dataset.month!==undefined){calCursor.setMonth(+b.dataset.month);calMode='month';renderCalendar()}});
+$('addDday').onclick=()=>{const title=$('dTitle').value.trim(),date=$('dDate').value;if(!title||!date)return toast('목표 이름과 날짜를 입력해 주세요');S.ddays=S.ddays||[];S.ddays.push({id:String(Date.now()),title,date});$('dTitle').value='';save();renderDdays();toast('디데이를 추가했어요')};
+$('ddayList').addEventListener('click',e=>{const b=e.target.closest('[data-ddel]');if(!b)return;S.ddays=(S.ddays||[]).filter(x=>x.id!==b.dataset.ddel);save();renderDdays()});
+$('enableNotifications').onclick=async()=>{if(!('Notification'in window))return toast('이 브라우저는 알림을 지원하지 않아요');const p=await Notification.requestPermission();toast(p==='granted'?'알림을 켰어요. 사이트가 열려 있을 때 알려드릴게요':'알림 권한이 허용되지 않았어요')};
+$('sharePlan').onclick=sharePlan;
 
 function render(){
   const today=new Date();
@@ -392,6 +578,11 @@ function render(){
   const P=S.profile||{};$('sBirth').value=P.birth||'';$('sWake').value=P.wake||'07:00';
   $('sInfo').textContent=P.birth?infoLine(P):'';
   renderProfile();
+  S.ddays=S.ddays||[];S.notifiedTaskKeys=S.notifiedTaskKeys||[];
+  $('streakCount').textContent=currentStreak()+'일';
+  $('pointCount').textContent=(S.pts||0)+'P';
+  $('completedCount').textContent=S.tasks.filter(t=>t.done).length+'개';
+  renderDdays();renderCalendar();
 }
 
 document.addEventListener('click',e=>{
@@ -403,8 +594,8 @@ document.addEventListener('click',e=>{
     scrollTo(0,0);return;
   }
   if(b.dataset.done){const t=S.tasks.find(x=>x.id==b.dataset.done);t.done=!t.done;
-    if(t.done){t.pts=pointsFor(t);S.pts=(S.pts||0)+t.pts;toast(tf('{0}점',(t.pts>0?'+':'')+t.pts))}
-    else{S.pts=(S.pts||0)-(t.pts||0);t.pts=0}
+    if(t.done){t.completedAt=iso(new Date());t.pts=pointsFor(t);S.pts=(S.pts||0)+t.pts;toast(tf('{0}점',(t.pts>0?'+':'')+t.pts))}
+    else{delete t.completedAt;S.pts=(S.pts||0)-(t.pts||0);t.pts=0}
     save();render();return}
   if(b.dataset.del){S.tasks=S.tasks.filter(x=>x.id!=b.dataset.del);save();render();return}
   if(b.dataset.sd){S.subjects.splice(+b.dataset.sd,1);save();render();return}
@@ -443,6 +634,7 @@ $('calBtn').onclick=()=>{
   a.download='study-planner.ics';a.click();
 };
 $('fDate').value=iso(new Date(Date.now()+864e5));
+$('dDate').value=iso(new Date(Date.now()+30*864e5));
 
 /* ---------- 식물 등급 ---------- */
 // 다음 등급까지 필요한 포인트: 100, 200, 400, 800, 1600, 3200
@@ -494,7 +686,7 @@ function pointsFor(t){
 function renderProfile(){
   if(!USER)return;
   const pts=Math.max(0,S.pts||0),gi=gradeIndex(pts),g=GRADES[gi],nx=GRADES[gi+1];
-  $('pId').textContent=USER.id;
+  $('pId').textContent=USER.provider==='guest'?'게스트':(USER.email||USER.name||USER.id);
   $('pEmoji').innerHTML=plantSVG(gi,56);
   $('pGrade').textContent=tr(g.n);
   if(nx){
@@ -508,122 +700,111 @@ function renderProfile(){
 }
 $('logoSvg').innerHTML=plantSVG(1,64);
 
-/* ---------- 로그인 ---------- */
-// Google Cloud Console의 OAuth 2.0 웹 클라이언트 ID를 설정하세요.
-// 클라이언트 ID는 브라우저에 공개되는 값이며, 클라이언트 시크릿은 넣지 마세요.
-const GOOGLE_CLIENT_ID='710888756396-4ue2t8i0gkg3n5ml3pfq07d20v8kvb2u.apps.googleusercontent.com';
-const USERS='sp-users',SESS='sp-session';
-const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
-          set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-async function hashPw(pw,salt){
-  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));
-    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-  catch(e){return btoa(unescape(encodeURIComponent(salt+pw)))}
-}
+/* ---------- Firebase 로그인 및 계정별 데이터 ---------- */
 let mode='login';
 function setMode(m){
   mode=m;$('tLogin').classList.toggle('on',m==='login');$('tSignup').classList.toggle('on',m==='signup');
   $('nameBox').hidden=m!=='signup';$('aGo').textContent=tr(m==='login'?'로그인':'회원가입');
   $('aPw').autocomplete=m==='login'?'current-password':'new-password';$('aErr').textContent='';
-  renderGoogleButton();
+  $('gFallback').hidden=false;$('gFallback').disabled=false;$('gFallback').textContent='Google로 계속하기';
 }
+$('closeAuth').onclick=()=>{$('auth').hidden=true;$('aPw').value='';};
 $('tLogin').onclick=()=>setMode('login');
 $('tSignup').onclick=()=>setMode('signup');
 const err=m=>$('aErr').textContent=tr(m);
-
-function enter(u){
-  USER=u;ls.set(SESS,{id:u.id});
-  const saved=ls.get(KEY+':'+u.id);
-  S=saved||def();S.pts=S.pts||0;S.profile=S.profile||{};
-  if(!S.onb){startOnb();return}
-  $('auth').hidden=true;$('appRoot').hidden=false;
+function showSignedInUI(u){
+  $('auth').hidden=true;$('onb').hidden=true;$('appRoot').hidden=false;
+  $('guestActions').hidden=true;$('logoutBtn').hidden=false;
+  $('accountState').textContent=u.provider==='google.com'?'Google 계정 · Firebase 동기화':'Firebase 계정 · 클라우드 동기화';
   $('fDate').value=iso(new Date(Date.now()+864e5));
-  render();scrollTo(0,0);
+  render();scrollTo(0,0);showTutorial();
 }
-function leave(){
-  USER=null;try{localStorage.removeItem(SESS)}catch(e){}
-  $('appRoot').hidden=true;$('onb').hidden=true;$('auth').hidden=false;
-  $('aPw').value='';err('');
-  document.querySelector('nav button[data-v="today"]').click();
+function showGuestUI(){
+  USER={id:'guest',name:'게스트',provider:'guest'};
+  S=ls.get(KEY+':guest')||def();S.onb=true;S.pts=S.pts||0;S.profile=S.profile||{};S.ddays=S.ddays||[];S.notifiedTaskKeys=S.notifiedTaskKeys||[];
+  $('auth').hidden=true;$('onb').hidden=true;$('appRoot').hidden=false;
+  $('guestActions').hidden=false;$('logoutBtn').hidden=true;
+  $('accountState').textContent='현재 기기에서 사용 중';$('pId').textContent='게스트';
+  $('fDate').value=iso(new Date(Date.now()+864e5));render();showTutorial();
+}
+async function enterFirebaseUser(fbUser){
+  const guestSnapshot= pendingGuestData ? JSON.parse(JSON.stringify(pendingGuestData)) : null;
+  pendingGuestData=null;
+  const provider=fbUser.providerData?.[0]?.providerId||'password';
+  USER={id:fbUser.uid,uid:fbUser.uid,email:fbUser.email||'',name:fbUser.displayName||fbUser.email||'사용자',provider};
+  try{
+    const ref=db.collection('users').doc(fbUser.uid).collection('planner').doc('main');
+    const snap=await ref.get();
+    if(snap.exists){S=snap.data();}
+    else {
+      S=guestSnapshot||def();S.pts=S.pts||0;S.profile=S.profile||{};
+      await ref.set(JSON.parse(JSON.stringify(S)));
+    }
+    if(!S||typeof S!=='object')S=def();
+    S.pts=S.pts||0;S.profile=S.profile||{};S.ddays=S.ddays||[];S.notifiedTaskKeys=S.notifiedTaskKeys||[];
+    if(!S.onb){startOnb();return;}
+    showSignedInUI(USER);
+  }catch(e){
+    console.error('Firestore load failed',e);
+    err('공부 데이터를 불러오지 못했어요. Firestore 규칙과 인터넷 연결을 확인해 주세요.');
+    // Keep authenticated state, but do not silently fall back to another account's local data.
+    $('auth').hidden=false;$('appRoot').hidden=true;
+  }
+}
+async function leave(){
+  try{await auth.signOut();}catch(e){console.error(e);err('로그아웃에 실패했어요');}
 }
 $('logoutBtn').onclick=leave;
-
+$('openLogin').onclick=()=>openAuth('login');
+$('openSignup').onclick=()=>openAuth('signup');
+function openAuth(m){
+  $('auth').hidden=false;setMode(m);
+  $('aId').value='';$('aPw').value='';$('aName').value='';$('aErr').textContent='';
+}
+function authErrorMessage(e){
+  const c=e?.code||'';
+  if(c.includes('email-already-in-use'))return '이미 가입된 이메일이에요. 로그인해 주세요.';
+  if(c.includes('invalid-email'))return '이메일 주소를 확인해 주세요.';
+  if(c.includes('weak-password'))return '비밀번호는 6자 이상으로 설정해 주세요.';
+  if(c.includes('user-not-found')||c.includes('wrong-password')||c.includes('invalid-credential'))return '이메일 또는 비밀번호가 맞지 않아요.';
+  if(c.includes('popup-blocked'))return '팝업이 차단됐어요. 브라우저에서 팝업을 허용해 주세요.';
+  if(c.includes('unauthorized-domain'))return 'Firebase Authentication의 승인된 도메인에 현재 사이트 주소를 추가해야 해요.';
+  if(c.includes('network-request-failed'))return '네트워크 연결을 확인해 주세요.';
+  return '로그인에 실패했어요. 잠시 후 다시 시도해 주세요. ('+c+')';
+}
 async function submitAuth(){
-  const id=$('aId').value.trim().toLowerCase(),pw=$('aPw').value;
-  const users=ls.get(USERS)||{};
-  if(id.length<3)return err('아이디는 3자 이상이어야 해요');
+  const email=$('aId').value.trim().toLowerCase(),pw=$('aPw').value;
+  if(!/^\S+@\S+\.\S+$/.test(email))return err('올바른 이메일 주소를 입력해 주세요.');
   if(pw.length<6)return err('비밀번호는 6자 이상이어야 해요');
-  if(mode==='signup'){
-    if(users[id])return err('이미 있는 아이디예요');
-    const salt=Math.random().toString(36).slice(2);
-    users[id]={name:$('aName').value.trim()||id,salt,hash:await hashPw(pw,salt),provider:'local'};
-    ls.set(USERS,users);enter({id,name:users[id].name,provider:'local'});toast('가입을 환영해요');
-  }else{
-    const u=users[id];
-    if(!u||u.provider!=='local')return err('아이디 또는 비밀번호가 맞지 않아요');
-    if(await hashPw(pw,u.salt)!==u.hash)return err('아이디 또는 비밀번호가 맞지 않아요');
-    enter({id,name:u.name,provider:'local'});
-  }
+  pendingGuestData=USER?.provider==='guest'?JSON.parse(JSON.stringify(S)):null;
+  $('aGo').disabled=true;
+  try{
+    if(mode==='signup'){
+      const cred=await auth.createUserWithEmailAndPassword(email,pw);
+      const displayName=$('aName').value.trim();
+      if(displayName)await cred.user.updateProfile({displayName});
+      try{await cred.user.sendEmailVerification();}catch(e){console.warn('Verification email not sent',e)}
+      toast('회원가입이 완료됐어요. 인증 이메일을 확인해 주세요.');
+    }else{
+      await auth.signInWithEmailAndPassword(email,pw);
+    }
+  }catch(e){pendingGuestData=null;err(authErrorMessage(e));}
+  finally{$('aGo').disabled=false;}
 }
 $('aGo').onclick=submitAuth;
 ['aId','aName','aPw'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')submitAuth()}));
-
-/* 구글 */
-function jwt(t){const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
-  return JSON.parse(decodeURIComponent(escape(atob(p))))}
-function onGoogle(res){
-  try{
-    if(!res||!res.credential)throw new Error('Missing Google credential');
-    const d=jwt(res.credential);
-    if(!d.sub||!d.email||d.email_verified!==true)throw new Error('Invalid Google profile');
-    const id='google:'+d.sub,legacyId=String(d.email).toLowerCase();
-    const users=ls.get(USERS)||{};
-    const isNew=!users[id]&&!(users[legacyId]&&users[legacyId].provider==='google');
-    if(!users[id]){
-      if(users[legacyId]&&users[legacyId].provider==='google'){
-        users[id]=users[legacyId];delete users[legacyId];
-        const oldData=ls.get(KEY+':'+legacyId);
-        if(oldData&&!ls.get(KEY+':'+id))ls.set(KEY+':'+id,oldData);
-      }else users[id]={name:d.name||d.email,provider:'google',email:d.email};
-      ls.set(USERS,users);
-    }
-    enter({id,name:users[id].name,provider:'google'});
-    toast(isNew?'가입을 환영해요':'구글 로그인 완료');
-  }catch(e){err('구글 로그인에 실패했어요')}
-}
-const gConfigured=!GOOGLE_CLIENT_ID.startsWith('YOUR_');
-function renderGoogleButton(){
-  if(!window.gInit||!window.google)return;
-  $('gwrap').replaceChildren();
-  google.accounts.id.renderButton($('gwrap'),{
-    theme:'outline',size:'large',text:mode==='signup'?'signup_with':'signin_with',
-    width:352,locale:'ko'
-  });
-}
-function showGoogleError(){
-  $('gFallback').hidden=false;
-  $('gFallback').onclick=()=>err(gConfigured
-    ?'Google 로그인 라이브러리를 불러오지 못했어요. 네트워크와 콘텐츠 차단 설정을 확인해 주세요.'
-    :'구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요');
-}
-function initGoogle(){
-  if(!gConfigured||!window.google||window.gInit)return;
-  try{
-    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogle});
-    window.gInit=true;
-    renderGoogleButton();
-    $('gFallback').hidden=true;
-  }catch(e){
-    $('gFallback').hidden=false;
-    err('Google 로그인 버튼을 초기화하지 못했어요. 클라이언트 ID와 허용된 도메인을 확인해 주세요.');
-  }
-}
-if(!gConfigured){
-  $('gFallback').hidden=false;
-  $('gFallback').onclick=()=>err('구글 로그인은 GOOGLE_CLIENT_ID 설정 후 사용할 수 있어요');
-}
-if(window.gsiReady)initGoogle();
-if(window.gsiFailed)showGoogleError();
+$('gFallback').onclick=async()=>{
+  pendingGuestData=USER?.provider==='guest'?JSON.parse(JSON.stringify(S)):null;
+  $('gFallback').disabled=true;
+  try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
+  catch(e){pendingGuestData=null;err(authErrorMessage(e));}
+  finally{$('gFallback').disabled=false;}
+};
+auth.onAuthStateChanged(fbUser=>{
+  if(fbUser)enterFirebaseUser(fbUser);
+  else showGuestUI();
+});
+setInterval(checkBrowserReminders,30000);
 
 /* ---------- 수면 · 온보딩 ---------- */
 const ageOf=b=>{const d=new Date(b+'T00:00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();
@@ -710,7 +891,7 @@ $('oNext').onclick=()=>{
     if(!OB.wd.length&&!OB.we.length)return E('공부 가능 시간을 하나 이상 넣어줘');
     S.subjects=OB.subj.filter(s=>s.n.trim()).map(s=>({n:s.n.trim(),c:s.c}));
     S.wd=OB.wd;S.we=OB.we;S.profile={birth:OB.birth,wake:OB.wake,school:OB.school};S.onb=true;save();
-    $('onb').hidden=true;$('appRoot').hidden=false;render();scrollTo(0,0);toast('가입을 환영해요');return;
+    $('onb').hidden=true;$('appRoot').hidden=false;render();scrollTo(0,0);toast('가입을 환영해요');showTutorial();return;
   }
   OB.step++;$('oErr').textContent='';renderOnb();scrollTo(0,0);
 };
@@ -729,11 +910,7 @@ function setLang(l){
 }
 setLang(LANG);
 
-/* 자동 로그인 */
-(function(){
-  const se=ls.get(SESS),users=ls.get(USERS)||{};
-  if(se&&users[se.id])enter({id:se.id,name:users[se.id].name,provider:users[se.id].provider});
-})();
+/* Firebase Auth가 로그인 상태를 복원한 뒤 onAuthStateChanged에서 화면을 결정합니다. */
 </script>
 </body>
 </html>
